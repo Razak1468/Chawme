@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask the Web — Gemini</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">✦</div>
+      <div><div class="brand-name">Ask the Web</div><div class="brand-sub">Powered by Gemini + Google Search</div></div>
+      <div class="status"><span></span> Ready</div>
+    </header>
+
+    <section class="intro" id="intro">
+      <div class="eyebrow">YOUR WEB RESEARCH ASSISTANT</div>
+      <h1>What would you like<br><span>to know?</span></h1>
+      <p>Ask a question. Gemini can search the web and bring back a clear answer with sources.</p>
+      <div class="suggestions">
+        <button class="suggestion">What are the latest developments in AI?</button>
+        <button class="suggestion">Explain how solar panels work</button>
+        <button class="suggestion">Compare Python and Java for beginners</button>
+      </div>
+    </section>
+
+    <section class="conversation" id="conversation" aria-live="polite"></section>
+
+    <form class="composer" id="chat-form">
+      <textarea id="message" rows="1" maxlength="8000" placeholder="Ask anything..." aria-label="Your question"></textarea>
+      <button class="send" id="send" type="submit" aria-label="Send question"><span>↑</span></button>
+      <div class="composer-note">Enter to send · Shift + Enter for a new line</div>
+    </form>
+    <footer>AI can make mistakes. Check important information using the linked sources.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
